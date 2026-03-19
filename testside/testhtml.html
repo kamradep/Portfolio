@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syed Noor | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER: Logo + Burger Button
+  ══════════════════════════════════════ -->
+  <header class="site-header" id="siteHeader">
+    <div class="logo">SN</div>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu">
+      <span class="burger-line" id="topLine"></span>
+      <span class="burger-line" id="bottomLine"></span>
+    </button>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR (Slide-in panel)
+  ══════════════════════════════════════ -->
+  <nav id="navbar" aria-hidden="true">
+    <div class="nav-links-group">
+      <a href="#home"     class="nav-link" data-scroll>Home</a>
+      <a href="#services" class="nav-link" data-scroll>Services</a>
+      <a href="#about"    class="nav-link" data-scroll>About</a>
+      <a href="#work"     class="nav-link" data-scroll>Work</a>
+      <a href="#contact"  class="nav-link" data-scroll>Contact</a>
+    </div>
+    <div class="nav-contact-group">
+      <div class="nav-contact-item">
+        <p class="nav-label">E-mail</p>
+        <p class="nav-email">tibuleacdenis4@gmail.com</p>
+      </div>
+      <div class="nav-contact-item">
+        <p class="nav-label">Social Media</p>
+        <div class="nav-socials">
+          <a href="https://www.instagram.com/tib_denis/" target="_blank">[ Instagram ]</a>
+          <a href="https://www.linkedin.com/in/denis-tibuleac-704a632b6/" target="_blank">[ LinkedIn ]</a>
+          <a href="https://github.com/kamradep"         target="_blank">[ GitHub ]</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 — HERO
+  ══════════════════════════════════════ -->
+  <section id="home" class="hero">
+    <!-- Decorative planet (pure CSS) -->
+    <div class="planet-wrapper" aria-hidden="true">
+      <div class="planet">
+        <div class="planet-ring"></div>
+        <div class="planet-glow"></div>
+        <div class="planet-shine"></div>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <p class="hero-subtitle reveal-fade">Welcome to my portfolio</p>
+      <h1 class="hero-title reveal-slide">Denis 
+      Tibuleac</h1>
+      <p class="hero-text reveal-fade">
+        Building scalable web experiences that feel effortless<br>
+        Driven by clean design and thoughtful engineering<br>
+        Crafted with intent.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 — SERVICE SUMMARY (scroll words)
+  ══════════════════════════════════════ -->
+  <section class="service-summary" aria-label="Services overview">
+    <div class="sw-row" id="sw1">
+      <span class="sw-italic">Backends</span>
+      <span class="gold-bar"></span>
+      <span>Ecommerce</span>
+    </div>
+    <div class="sw-row sw-offset-right" id="sw2">
+      <span class="sw-bold">Development</span>
+      <span class="gold-bar"></span>
+      <span>Deployment</span>
+    </div>
+    <div class="sw-row sw-offset-left" id="sw3">
+      <span>APIs</span>
+      <span class="gold-bar"></span>
+      <span class="sw-italic">Frontends</span>
+      <span class="gold-bar"></span>
+      <span>Scalability</span>
+    </div>
+    <div class="sw-row sw-offset-right2" id="sw4">
+      <span>Databases</span>
+      <span class="gold-bar"></span>
+      <span>SaaS</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 — SERVICES (sticky cards)
+  ══════════════════════════════════════ -->
+  <section id="services" class="services">
+    <!-- Section Header -->
+    <div class="section-header">
+      <p class="section-subtitle">Your Vision, My Engineering.</p>
+      <h2 class="section-title">Services</h2>
+      <p class="section-text">
+        End-to-end development that transforms ideas into products<br>
+        From architecture to deployment<br>
+        Delivered with care.
+      </p>
+    </div>
+
+    <!-- Sticky Cards -->
+    <div class="services-stack">
+
+      <article class="service-card" style="--card-index:0">
+        <h3 class="service-card-title">FullStack Development</h3>
+        <p class="service-card-desc">Your business deserves a fast, secure, and future-proof digital foundation. I develop custom web apps with clean architecture, optimized databases, and seamless integrations—ensuring reliability at every layer.</p>
+        <ul class="service-items">
+          <li class="service-item"><span class="item-num">01</span><span>Backend Engineering</span></li>
+          <li class="service-item"><span class="item-num">02</span><span>Frontend Excellence</span></li>
+          <li class="service-item"><span class="item-num">03</span><span>Database Design</span></li>
+        </ul>
+      </article>
+
+      <article class="service-card" style="--card-index:1">
+        <h3 class="service-card-title">E-Commerce &amp; SaaS Solutions</h3>
+        <p class="service-card-desc">From subscription workflows to multi-tenant systems, each product is engineered for performance and effortless management at any scale.</p>
+        <ul class="service-items">
+          <li class="service-item"><span class="item-num">01</span><span>Multi-Tenant Architecture</span></li>
+          <li class="service-item"><span class="item-num">02</span><span>Payment &amp; Subscription Systems</span></li>
+          <li class="service-item"><span class="item-num">03</span><span>Admin Dashboards &amp; Automation</span></li>
+        </ul>
+      </article>
+
+      <article class="service-card" style="--card-index:2">
+        <h3 class="service-card-title">API Building &amp; Integration</h3>
+        <p class="service-card-desc">Whether building new endpoints or integrating external services, every API is structured for clarity, security, and long-term maintainability.</p>
+        <ul class="service-items">
+          <li class="service-item"><span class="item-num">01</span><span>Custom API Development</span></li>
+          <li class="service-item"><span class="item-num">02</span><span>Service Integrations</span></li>
+          <li class="service-item"><span class="item-num">03</span><span>Security &amp; Authentication</span></li>
+        </ul>
+      </article>
+
+      <article class="service-card" style="--card-index:3">
+        <h3 class="service-card-title">Performance Optimization &amp; Refactoring</h3>
+        <p class="service-card-desc">Through focused refactoring and performance audits, your product becomes faster, more stable, and easier to scale—without disrupting core functionality.</p>
+        <ul class="service-items">
+          <li class="service-item"><span class="item-num">01</span><span>Codebase Refactoring</span></li>
+          <li class="service-item"><span class="item-num">02</span><span>Performance Audits</span></li>
+          <li class="service-item"><span class="item-num">03</span><span>Caching &amp; Query Optimization</span></li>
+        </ul>
+      </article>
+
+    </div><!-- /.services-stack -->
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 — WORKS (project list)
+  ══════════════════════════════════════ -->
+  <section id="work" class="works">
+    <div class="section-header works-header">
+      <p class="section-subtitle">Structure in Code, Story in Results.</p>
+      <h2 class="section-title">Works</h2>
+      <p class="section-text">
+        Featured projects reflects my process of solving real problems,<br>
+        combining usability, performance, and clean logic. Work with purpose.
+      </p>
+    </div>
+
+    <!-- Project list rendered by JS -->
+    <div class="works-list" id="worksList"></div>
+
+    <!-- Desktop floating preview (follows cursor) -->
+    <div class="work-preview" id="workPreview" aria-hidden="true">
+      <img src="" alt="Project preview" id="previewImg" />
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 — ABOUT
+  ══════════════════════════════════════ -->
+  <section id="about" class="about">
+    <div class="section-header">
+      <p class="section-subtitle">Craft in Details, Strength in Structure.</p>
+      <h2 class="section-title">About</h2>
+      <p class="section-text">
+        Crafting impactful digital experiences that blend design,<br>
+        technology, and strategy.
+      </p>
+    </div>
+
+    <div class="about-content">
+      <div class="about-img-wrap" id="aboutImgWrap">
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=700&q=80"
+          alt="Developer portrait"
+          class="about-img"
+        />
+      </div>
+      <div class="about-text-block">
+        <p>I'm a passionate full-stack developer and digital strategist who believes that great ideas deserve exceptional execution. With a background in building scalable web applications, eCommerce platforms, and marketing solutions, I help startups and businesses bring their visions to life — pixel by pixel, line by line.</p>
+        <p>My work blends clean, modern aesthetics with performance-driven functionality. Whether it's designing an intuitive user interface, optimizing a campaign funnel, or automating a workflow, I focus on delivering results that matter.</p>
+        <p>When I'm not coding or creating, you'll find me exploring new tech trends, experimenting with animations, or refining UI/UX flows to the last detail.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 6 — TESTIMONIALS + STATS
+  ══════════════════════════════════════ -->
+  <section class="testimonials">
+    <div class="testimonials-grid">
+      <div class="testimonial-card" data-delay="0">
+        <p class="testimonial-quote">"An amazing developer and human being who truly understands what a platform needs to grow."</p>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-author">
+          <p class="author-name">Md Azizul Haque</p>
+          <p class="author-role">Owner, InterAiD</p>
+        </div>
+      </div>
+      <div class="testimonial-card" data-delay="150">
+        <p class="testimonial-quote">"Very knowledgeable, patient, and always ready to explain things. Great experience working with him."</p>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-author">
+          <p class="author-name">Kazi Farhan Masum</p>
+          <p class="author-role">CEO, Puppetbrush</p>
+        </div>
+      </div>
+      <div class="testimonial-card" data-delay="300">
+        <p class="testimonial-quote">"Thanks to him, we were able to launch our platform on time and start getting sales immediately."</p>
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-author">
+          <p class="author-name">Mustafa Mehedi</p>
+          <p class="author-role">Co-Founder, Qahaf</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-divider"></div>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-value" data-target="3" data-suffix="+">0+</span>
+        <p class="stat-label">Years of Experience</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" data-target="24" data-suffix="">0</span>
+        <p class="stat-label">Projects Completed</p>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" data-target="100" data-suffix="%">0%</span>
+        <p class="stat-label">Client Satisfaction</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 7 — CONTACT SUMMARY (marquees + quote)
+  ══════════════════════════════════════ -->
+  <section class="contact-summary">
+    <!-- Marquee going left, dark bg -->
+    <div class="marquee-wrap dark" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Innovation ✦</span><span>Precision ✦</span><span>Trust ✦</span>
+        <span>Collaboration ✦</span><span>Excellence ✦</span>
+        <span>Innovation ✦</span><span>Precision ✦</span><span>Trust ✦</span>
+        <span>Collaboration ✦</span><span>Excellence ✦</span>
+      </div>
+    </div>
+
+    <!-- Central quote -->
+    <div class="quote-box">
+      <blockquote class="quote-text">
+        "The details are not the details.<br>They make the design."
+      </blockquote>
+      <cite class="quote-author">— Charles Eames</cite>
+    </div>
+
+    <!-- Marquee going right, light bg -->
+    <div class="marquee-wrap light" aria-hidden="true">
+      <div class="marquee-track right">
+        <span>Foundation ✦</span><span>Scalability ✦</span><span>Evolve ✦</span>
+        <span>Deployment ✦</span><span>Architecture ✦</span>
+        <span>Foundation ✦</span><span>Scalability ✦</span><span>Evolve ✦</span>
+        <span>Deployment ✦</span><span>Architecture ✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 8 — CONTACT
+  ══════════════════════════════════════ -->
+  <section id="contact" class="contact">
+    <div class="contact-inner">
+      <div class="section-header">
+        <p class="section-subtitle">Let's Connect, Let's Create</p>
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">
+          Whether it's a new build or improving an existing product,<br>
+          I'm open to meaningful conversations.
+        </p>
+      </div>
+
+      <div class="contact-info">
+        <div class="contact-row" data-delay="0">
+          <h3 class="contact-label">E-mail</h3>
+          <div class="contact-hr"></div>
+          <p class="contact-value">dev.syednoor@gmail.com</p>
+        </div>
+        <div class="contact-row" data-delay="200">
+          <h3 class="contact-label">Phone</h3>
+          <div class="contact-hr"></div>
+          <p class="contact-value">+880 1782 734573</p>
+        </div>
+        <div class="contact-row" data-delay="400">
+          <h3 class="contact-label">Social Media</h3>
+          <div class="contact-hr"></div>
+          <div class="contact-socials">
+            <a href="https://www.instagram.com/shaed_noor/" target="_blank">[ Instagram ]</a>
+            <a href="https://www.facebook.com/shaed.noor/"  target="_blank">[ Facebook ]</a>
+            <a href="https://www.linkedin.com/in/shaednoor/" target="_blank">[ LinkedIn ]</a>
+            <a href="https://github.com/syednoor058"         target="_blank">[ GitHub ]</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom marquee -->
+      <div class="marquee-wrap dark" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Your Vision, My Engineering ✦</span>
+          <span>Your Vision, My Engineering ✦</span>
+          <span>Your Vision, My Engineering ✦</span>
+          <span>Your Vision, My Engineering ✦</span>
+          <span>Your Vision, My Engineering ✦</span>
+          <span>Your Vision, My Engineering ✦</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

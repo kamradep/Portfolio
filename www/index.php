@@ -38,12 +38,7 @@ switch ($route) {
         generatePlatPage();
         
     break;
-    case 'sendMail':
-        
-        require_once ('app/controller/fonction.controller.php');
-        SendMailFonction();
-        
-    break;
+
     case 'submitReservation':
         
         require_once ('app/controller/submitReservation.controller.php');
@@ -62,10 +57,12 @@ switch ($route) {
         generateConfidentialitePage();
     break;
     
+    /* 
     case 'error':
-            require_once ('app/controller/error.controller.php');
-            generateErrorPage();
-    default:            
+        require_once ('app/controller/error.controller.php');
+        generateErrorPage();
+    */
+    default:
     exit;
         /*die("Erreur : Page inconnue !")*/;
 }
