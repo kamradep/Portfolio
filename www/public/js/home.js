@@ -1,138 +1,76 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const track = document.querySelector('.specialites-track');
-    const cards = document.querySelectorAll('.specialite-card');
-    const prevBtn = document.querySelector('.prev-btn');
-    const nextBtn = document.querySelector('.next-btn');
-    const dotsContainer = document.querySelector('.nav-dots');
-    
-    let cardWidth = cards[0].offsetWidth + 20; // Largeur de la carte + gap
-    let visibleCards = 1;
-    const totalCards = cards.length / 2; // Car nous avons dupliqué les cartes
-    let currentIndex = 0;
-    
-    // Fonction pour calculer le nombre de cartes visibles
-    function calculateVisibleCards() {
-        const containerWidth = document.querySelector('.specialites-container').offsetWidth;
-        cardWidth = cards[0].offsetWidth + 20;
-        visibleCards = Math.floor(containerWidth / cardWidth) || 1;
-    }
-    
-    // Créer les points de navigation
-    function createDots() {
-        dotsContainer.innerHTML = '';
-        for (let i = 0; i < totalCards; i++) {
-            const dot = document.createElement('div');
-            dot.classList.add('nav-dot');
-            if (i === 0) dot.classList.add('active');
-            dot.dataset.index = i;
-            dot.addEventListener('click', () => goToSlide(i));
-            dotsContainer.appendChild(dot);
-        }
-    }
-    
-    // Mettre à jour la position du track
-    function updateTrack() {
-        calculateVisibleCards();
-        const offset = -currentIndex * cardWidth;
-        track.style.transform = `translateX(${offset}px)`;
-        
-        // Mettre à jour les points actifs
-        const dots = document.querySelectorAll('.nav-dot');
-        dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === (currentIndex % totalCards));
-        });
-    }
-    
-    // Aller à un slide spécifique
-    function goToSlide(index) {
-        currentIndex = index;
-        updateTrack();
-    }
-    
-    // Slide suivant
-    function nextSlide() {
-        currentIndex++;
-        
-        // Effet infini
-        if (currentIndex > totalCards - visibleCards) {
-            const newCards = Array.from(cards).slice(currentIndex, currentIndex + visibleCards);
-            newCards.forEach(card => card.classList.add('slide-in-right'));
-            
-            setTimeout(() => {
-                newCards.forEach(card => card.classList.remove('slide-in-right'));
-            }, 500);
-            
-            if (currentIndex >= totalCards) {
-                currentIndex = 0;
-            }
-        }
-        
-        updateTrack();
-    }
-    
-    // Slide précédent
-    function prevSlide() {
-        currentIndex--;
-        
-        // Effet infini
-        if (currentIndex < 0) {
-            currentIndex = totalCards - 1;
-            
-            const newCards = Array.from(cards).slice(currentIndex - visibleCards + 1, currentIndex + 1);
-            newCards.forEach(card => card.classList.add('slide-in-left'));
-            
-            setTimeout(() => {
-                newCards.forEach(card => card.classList.remove('slide-in-left'));
-            }, 500);
-        }
-        
-        updateTrack();
-    }
-    
-    // Écouteurs d'événements
-    nextBtn.addEventListener('click', nextSlide);
-    prevBtn.addEventListener('click', prevSlide);
-    
-    // Redirection vers la page du plat au clic sur une carte
-    cards.forEach(card => {
-        card.addEventListener('click', function() {
-            const index = this.dataset.index % totalCards;
-            window.location.href = `plat-details.php?id=${index + 1}`;
-        });
+
+// Scroll Animation Observer
+document.addEventListener('DOMContentLoaded', () => {
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-in');
+        observer.unobserve(entry.target);
+      }
     });
-    
-    // Navigation au clavier
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') nextSlide();
-        if (e.key === 'ArrowLeft') prevSlide();
-    });
-    
-    // Redimensionnement de la fenêtre
-    window.addEventListener('resize', () => {
-        calculateVisibleCards();
-        updateTrack();
-    });
-    
-    // Initialisation
-    calculateVisibleCards();
-    createDots();
-    updateTrack();
-    
-    // Swipe pour mobile
-    let touchStartX = 0;
-    let touchEndX = 0;
-    
-    track.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-    }, {passive: true});
-    
-    track.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
-    }, {passive: true});
-    
-    function handleSwipe() {
-        if (touchEndX < touchStartX - 50) nextSlide();
-        if (touchEndX > touchStartX + 50) prevSlide();
+  }, observerOptions);
+
+  // Observer pour les cartes de projets
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    observer.observe(card);
+  });
+
+  // Observer pour les cartes de compétences
+  document.querySelectorAll('.skill-card').forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    observer.observe(card);
+  });
+
+  // Observer pour les sections
+  document.querySelectorAll('.about-content, .section-header, #projects, #skills, #contact, footer').forEach(section => {
+    observer.observe(section);
+  });
+
+  // CSS Animations lors du scroll
+  const style = document.createElement('style');
+  style.textContent = `
+    .animate-in {
+      animation: floatIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
     }
+
+    .project-card.animate-in {
+      animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
+    .skill-card.animate-in {
+      animation: slideInLeft 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
+    .skill-card:nth-child(even).animate-in {
+      animation: slideInRight 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards !important;
+    }
+
+    #about.animate-in,
+    #projects.animate-in,
+    #skills.animate-in,
+    #contact.animate-in,
+    footer.animate-in {
+      animation: fadeInUp 0.8s ease forwards !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  // Level badge animation
+  const levelBadge = document.querySelector('.level-badge');
+  if (levelBadge) {
+    levelBadge.style.animation = 'scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both';
+  }
+
+  const currency = document.querySelector('.currency');
+  if (currency) {
+    currency.style.animation = 'fadeInUp 0.6s ease 0.4s both';
+  }
 });

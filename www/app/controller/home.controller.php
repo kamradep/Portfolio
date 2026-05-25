@@ -13,7 +13,7 @@ function generateHomePage(){
     $data = [
         'css' => 'home.css',
         'js' => 'home.js',
-        'page_title' => "Mio Mundo",
+        'page_title' => "Portfolio — Tibuleac Denis",
         'view' => 'app/view/home.view.php',
         'layout' => 'app/view/common/layout.php',
     ];

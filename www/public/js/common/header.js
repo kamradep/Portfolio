@@ -1,93 +1,57 @@
-document.addEventListener('DOMContentLoaded', function() {
-            const hamburger = document.querySelector('.hamburger');
-            const mobileMenu = document.querySelector('.mobile-menu');
-            const overlay = document.querySelector('.overlay');
-            
-            hamburger.addEventListener('click', function() {
-                this.classList.toggle('open');
-                mobileMenu.classList.toggle('open');
-                overlay.classList.toggle('open');
-                
-                if (mobileMenu.classList.contains('open')) {
-                    document.body.style.overflow = 'hidden';
-                } else {
-                    document.body.style.overflow = '';
-                }
-            });
-            
-            overlay.addEventListener('click', function() {
-                hamburger.classList.remove('open');
-                mobileMenu.classList.remove('open');
-                this.classList.remove('open');
-                document.body.style.overflow = '';
-            });
-            
-            const mobileLinks = document.querySelectorAll('.mobile-menu a');
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    hamburger.classList.remove('open');
-                    mobileMenu.classList.remove('open');
-                    overlay.classList.remove('open');
-                    document.body.style.overflow = '';
-                });
-            });
-        });
+// Smooth scroll
+function scrollToSection(id) {
+  const element = document.getElementById(id);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+  // Fermer le menu après navigation
+  closeMenu();
+}
 
+// Hamburger Menu Toggle
+function toggleMenu() {
+  const hamburger = document.querySelector('.hamburger');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  const overlay = document.querySelector('.overlay');
 
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  overlay.classList.toggle('open');
+  
+  // Accessibility
+  const isOpen = hamburger.classList.contains('open');
+  hamburger.setAttribute('aria-expanded', isOpen);
+}
 
+function closeMenu() {
+  const hamburger = document.querySelector('.hamburger');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  const overlay = document.querySelector('.overlay');
 
-const phrases = [
-        "Initialisation du système...",
-        "Connexion au serveur sécurisé établie.",
-        "Analyse des paquets de données en cours.",
-        "Accès refusé. Tentative de contournement...",
-        "Cryptage AES-256 activé.",
-        "Récupération des fichiers corrompus.",
-        "Nettoyage des traces numériques.",
-        "Déconnexion de l'utilisateur root."
-    ];
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  overlay.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', false);
+}
 
-    const container = document.getElementById('terminal');
-    let phraseIndex = 0;
+// Event listeners for hamburger menu
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger');
+  const overlay = document.querySelector('.overlay');
+  const mobileMenuButtons = document.querySelectorAll('.mobile-menu .tab');
 
-    async function typeSentence(sentence, targetElement) {
-        for (const char of sentence) {
-            targetElement.textContent += char;
-            // Vitesse de frappe (en ms)
-            await new Promise(resolve => setTimeout(resolve, 50));
-        }
-    }
+  // Toggle menu on hamburger click
+  if (hamburger) {
+    hamburger.addEventListener('click', toggleMenu);
+  }
 
-    async function startTerminal() {
-        while (true) {
-            // 1. Créer une nouvelle ligne
-            const newLine = document.createElement('div');
-            newLine.className = 'line';
-            container.appendChild(newLine);
+  // Close menu on overlay click
+  if (overlay) {
+    overlay.addEventListener('click', closeMenu);
+  }
 
-            // 2. Écrire la phrase
-            const currentText = phrases[phraseIndex % phrases.length];
-            await typeSentence(currentText, newLine);
-
-            // 3. Gérer le défilement si on dépasse 4 lignes
-            const lines = container.getElementsByClassName('line');
-            if (lines.length > 4) {
-                // On fait monter la première ligne
-                const firstLine = lines[0];
-                firstLine.style.marginTop = "-30px";
-                firstLine.style.opacity = "0";
-                
-                // On attend la fin de l'animation de montée pour supprimer l'élément
-                setTimeout(() => {
-                    firstLine.remove();
-                }, 500);
-            }
-
-            phraseIndex++;
-            // Petite pause avant la ligne suivante
-            await new Promise(resolve => setTimeout(resolve, 800));
-        }
-    }
-
-    // Lancer au chargement
-    window.onload = startTerminal;
+  // Close menu on menu item click
+  mobileMenuButtons.forEach(button => {
+    button.addEventListener('click', closeMenu);
+  });
+});
