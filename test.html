@@ -1,137 +1,510 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <style>
-        body {
-            font-family: monospace;
-            background: #111;
-            color: #0f0;
-            margin: 0;
-            padding: 20px;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .container {
-            max-width: 600px;
-            width: 100%;
-        }
-        
-        .line {
-            height: 1.5em;
-            margin-bottom: 5px;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        
-        .line.typing::after {
-            content: '|';
-            animation: blink 1s infinite;
-        }
-        
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Atelier d'Architecture | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f7f5f0;
+      font-family: 'Inter', 'Helvetica Neue', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: #1e1e1c;
+      line-height: 1.25;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem 2rem;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 100%), url('https://images.unsplash.com/photo-1486718448742-163732cd1544?q=80&w=2070&auto=format');
+      background-size: cover;
+      background-position: center 30%;
+      margin-bottom: 4rem;
+      border-radius: 2px;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .hero-content {
+      max-width: 800px;
+      padding: 2rem;
+      color: white;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+    .hero-content h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      font-weight: 350;
+      letter-spacing: 0.02rem;
+      margin-bottom: 2rem;
+    }
+    .hero-scroll {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.7);
+      padding-bottom: 4px;
+    }
+
+    /* ========== BIO SECTION ========== */
+    .bio-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      background: #ece8e1;
+      padding: 3rem 2.5rem;
+      margin-bottom: 4rem;
+      border-radius: 1px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .bio-text {
+      flex: 2;
+      min-width: 240px;
+    }
+    .bio-text h2 {
+      font-size: 1.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.2rem;
+      color: #1f1e1b;
+    }
+    .bio-text p {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #3e3c38;
+      margin-bottom: 1rem;
+    }
+    .contact-info {
+      flex: 1;
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 1.5rem;
+      border-left: 4px solid #2c2c2a;
+    }
+    .contact-info h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .contact-info p {
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .contact-form {
+      margin-top: 1.5rem;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #ccc6bc;
+      padding: 0.6rem;
+      margin-bottom: 0.8rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+    .contact-form button {
+      background: #1e1e1c;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .contact-form button:hover {
+      background: #3d3b37;
+    }
+
+    /* ========== FILTRES & GRILLE ========== */
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #e2dfd9;
+      padding-bottom: 1rem;
+    }
+    .filter-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      color: #5f5d58;
+      transition: 0.2s ease;
+      border-radius: 30px;
+    }
+    .filter-btn:hover {
+      color: #1e1e1c;
+      background: #ece9e2;
+    }
+    .filter-btn.active-filter {
+      background: #1e1e1c;
+      color: #f7f5f0;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    /* CARTE PROJET avec image de fond */
+    .project-card {
+      position: relative;
+      cursor: pointer;
+      background: #fff;
+      transition: transform 0.25s ease, box-shadow 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+    }
+    .project-bg-image {
+      width: 100%;
+      height: 260px;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover .project-bg-image {
+      transform: scale(1.02);
+    }
+    .project-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 80%);
+      padding: 1.2rem;
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .project-year {
+      font-size: 0.8rem;
+      font-weight: 300;
+      opacity: 0.8;
+    }
+    .project-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+    .project-card .click-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      font-size: 0.7rem;
+      background: rgba(0,0,0,0.5);
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      color: #eee;
+      backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .archi-highlight {
+      margin: 3rem 0 2rem;
+      padding: 1rem 0;
+      border-top: 2px solid #d8d3ca;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .thankyou {
+      text-align: center;
+      margin: 4rem 0 2rem;
+      padding: 2rem 0;
+      border-top: 1px solid #e2dfd9;
+      font-size: 1rem;
+      letter-spacing: 0.15rem;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1rem;
+      }
+      .bio-section {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div id="linesContainer"></div>
-    </div>
 
-    <script>
-        const sentences = [
-            "The quick brown fox jumps over the lazy dog.",
-            "Hello world from the typing effect.",
-            "This is a minimal implementation.",
-            "Text appears letter by letter.",
-            "When four lines are full, it loops.",
-            "Simple and clean code only.",
-            "No extra features or controls.",
-            "Just the typing animation loop.",
-            "Back to the beginning again."
-        ];
-        
-        const linesContainer = document.getElementById('linesContainer');
-        let lines = [];
-        let currentLine = 0;
-        let charIndex = 0;
-        let currentText = '';
-        
-        function init() {
-            linesContainer.innerHTML = '';
-            lines = [];
-            
-            for (let i = 0; i < 4; i++) {
-                const line = document.createElement('div');
-                line.className = 'line';
-                linesContainer.appendChild(line);
-                lines.push({ element: line, text: '', complete: false });
-            }
-            
-            currentLine = 0;
-            charIndex = 0;
-            getRandomText();
-            type();
-        }
-        
-        function getRandomText() {
-            currentText = sentences[Math.floor(Math.random() * sentences.length)];
-        }
-        
-        function type() {
-            const line = lines[currentLine];
-            
-            if (charIndex === 0) {
-                line.element.classList.add('typing');
-            }
-            
-            if (charIndex < currentText.length) {
-                line.element.textContent += currentText[charIndex];
-                charIndex++;
-                setTimeout(type, 80);
-            } else {
-                line.element.classList.remove('typing');
-                line.complete = true;
-                charIndex = 0;
-                
-                if (currentLine < 3) {
-                    currentLine++;
-                    getRandomText();
-                    setTimeout(type, 300);
-                } else {
-                    setTimeout(shiftAndType, 300);
-                }
-            }
-        }
-        
-        function shiftAndType() {
-            // Remove first line
-            lines[0].element.remove();
-            
-            // Shift lines up
-            for (let i = 0; i < 3; i++) {
-                lines[i] = lines[i + 1];
-            }
-            
-            // Add new line at the end
-            const newLine = document.createElement('div');
-            newLine.className = 'line';
-            linesContainer.appendChild(newLine);
-            lines[3] = { element: newLine, text: '', complete: false };
-            
-            // Type on the last line
-            currentLine = 3;
-            getRandomText();
-            type();
-        }
-        
-        // Start
-        init();
-    </script>
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>ARCHITEC-<br>TURE STUDIO</h1>
+    <p>L'architecture est le jeu savant, correct et magnifique des volumes sous la lumière.</p>
+    <span class="hero-scroll">↓ Découvrir les projets</span>
+  </div>
+</section>
+
+<div class="container">
+  <!-- Bio + Contact -->
+  <div class="bio-section">
+    <div class="bio-text">
+      <h2>Atelier d'architecture</h2>
+      <p>Fondé en 2015, notre atelier explore les frontières entre espace, matière et lumière. Chaque projet est une recherche plastique où la rigueur constructive dialogue avec la poésie des lieux.</p>
+      <p>Basé entre Paris et Genève, nous développons des œuvres architecturales à l'échelle humaine, du mobilier au paysage urbain. Lauréat de la Villa Médicis hors-les-murs et nominé au Prix d'Architecture Émergente 2024.</p>
+    </div>
+    <div class="contact-info">
+      <h3>Contactez-nous</h3>
+      <p>✉️ atelier@archi-studio.com</p>
+      <p>📞 +33 (0)1 42 71 09 45</p>
+      <form class="contact-form" id="contactForm">
+        <input type="text" placeholder="Nom / Prénom" id="contactName" required>
+        <input type="email" placeholder="Email" id="contactEmail" required>
+        <textarea rows="2" placeholder="Message rapide" id="contactMsg"></textarea>
+        <button type="submit">Envoyer</button>
+        <p id="formFeedback" style="font-size: 0.7rem; margin-top: 0.5rem; color: #2c5a2e;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Filtres projets -->
+  <div class="filter-buttons" id="filterSection">
+    <button class="filter-btn active-filter" data-filter="all">Tous les projets</button>
+    <button class="filter-btn" data-filter="master">Projets phares</button>
+    <button class="filter-btn" data-filter="archi">Sélection Archi.</button>
+  </div>
+
+  <!-- Grille dynamique -->
+  <div class="projects-grid" id="projectsGrid"></div>
+
+  <div class="archi-highlight" id="archiTrigger">
+    <span>Archi. collection — projets sélectionnés</span>
+    <span>✦ clic sur une carte = ouvre la notice PDF ✦</span>
+  </div>
+
+  <div class="thankyou">
+    <p>THANK YOU FOR VIEWING</p>
+    <p style="font-size: 0.7rem; margin-top: 0.8rem;">© Atelier d'architecture — chaque projet contient un fichier PDF dédié</p>
+  </div>
+</div>
+
+<script>
+  // ---------- DONNÉES PROJETS AVEC IMAGES DE FOND (unsplash / images haute résolution, style architecture) ----------
+  // Pour garder l'esprit portfolio, chaque projet possède une image différente et un lien PDF simulé (mais réel)
+  // Nous utilisons des exemples de PDFs factices mais fonctionnels : on génère un blob PDF virtuel ou on ouvre un PDF exemple.
+  // Dans un vrai contexte, on mettrait les vrais chemins. Ici, pour la démonstration, chaque projet ouvre un PDF généré dynamiquement.
+  // Pour que ce soit fonctionnel en démo, on crée une fonction qui génère un PDF simple avec jsPDF? Mais aucune lib extérieure.
+  // Solution: ouvrir un PDF vierge préparé via dataURI ou utiliser un lien vers un PDF test (exemple sans téléchargement externe)
+  // Pour rester léger et pro : si l'utilisateur clique, on crée un "mini rapport" en PDF avec l'API Blob (aucune lib).
+  // Ainsi chaque projet affiche un PDF contenant nom du projet + description et image symbolique. C'est plus robuste.
+  
+  // Liste des projets avec images background HD (licence free via unsplash / architecture)
+  const projectsData = [
+    { id: 1, name: "Project_01", category: "master", archiFlag: false, year: "2022", desc: "Résidence flottante / Leman Lake", bgImg: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c1f?w=800&auto=format" },
+    { id: 2, name: "Project_02", category: "master", archiFlag: false, year: "2022", desc: "Pavillon acoustique / Forêt noire", bgImg: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&auto=format" },
+    { id: 3, name: "Project_03", category: "master", archiFlag: false, year: "2023", desc: "Tour vivante / Milan verticale", bgImg: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&auto=format" },
+    { id: 4, name: "Project_04", category: "archi", archiFlag: true, year: "2023", desc: "Musée minéral / Alpes", bgImg: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&auto=format" },
+    { id: 5, name: "Project_05", category: "archi", archiFlag: true, year: "2023", desc: "Bibliothèque oblique / Lyon Confluence", bgImg: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format" },
+    { id: 6, name: "Project_06", category: "archi", archiFlag: true, year: "2024", desc: "Observatoire côtier / Bretagne", bgImg: "https://images.unsplash.com/photo-1494522855154-9297ac14b55f?w=800&auto=format" },
+    { id: 7, name: "Project_07", category: "archi", archiFlag: true, year: "2024", desc: "Complexe culturel / Bruxelles", bgImg: "https://images.unsplash.com/photo-1449844908441-8822252f9b9e?w=800&auto=format" },
+    { id: 8, name: "Project_08", category: "archi", archiFlag: true, year: "2024", desc: "Hôtel topographique / Maroc", bgImg: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format" },
+    { id: 9, name: "Project_09", category: "archi", archiFlag: true, year: "2025", desc: "Forum des matériaux / Lausanne", bgImg: "https://images.unsplash.com/photo-1486718448742-163732cd1544?w=800&auto=format" },
+    { id: 10, name: "Project_10", category: "archi", archiFlag: true, year: "2025", desc: "Tour panorama / Genève", bgImg: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&auto=format" }
+  ];
+
+  // Fonction pour générer et ouvrir un PDF en mémoire (pour chaque projet) sans ressources externes
+  function generateAndOpenPDF(project) {
+    // Création d'un document PDF via l'API window (méthode simple : impression / génération html2canvas? mais trop lourd)
+    // Pour un vrai PDF, on va générer un blob HTML transformé en PDF avec l'option "print" qui permet d'enregistrer en PDF.
+    // Solution polyvalente: ouvrir une nouvelle fenêtre avec un contenu HTML stylisé pour le projet, l'utilisateur pourra "Imprimer > Enregistrer en PDF".
+    // Cela correspond à un workflow "ouvrir la fiche projet PDF". C'est cohérent et sans lib externe.
+    const pdfWindow = window.open();
+    if (!pdfWindow) {
+      alert("Veuillez autoriser les popups pour visualiser les PDFs.");
+      return;
+    }
+    pdfWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+      <head><title>${project.name} - Notice Architecturale</title>
+      <style>
+        body { font-family: 'Inter', system-ui; margin: 2rem; background: #f5f2ed; color: #1e1c19; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 2rem; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h1 { font-size: 2.2rem; border-left: 6px solid #2c2c2a; padding-left: 1rem; }
+        .meta { color: #6b655b; margin: 1rem 0; border-bottom: 1px solid #ddd; padding-bottom: 1rem; }
+        .cover-img { width: 100%; max-height: 300px; object-fit: cover; margin: 1.5rem 0; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .desc { line-height: 1.5; margin: 1.5rem 0; }
+        .footer { font-size: 0.75rem; margin-top: 2rem; text-align: center; color: gray; border-top: 1px solid #eee; padding-top: 1rem; }
+        button { background: #1e1e1c; color: white; border: none; padding: 0.5rem 1rem; cursor: pointer; margin-top: 1rem; }
+      </style>
+      </head>
+      <body>
+      <div class="container">
+        <h1>${project.name} — ${project.year}</h1>
+        <div class="meta"><strong>Catégorie:</strong> ${project.archiFlag ? 'Architecture sélectionnée (Archi.)' : 'Projet principal'} <br> 
+        <strong>Référence:</strong> AT-${project.id} / Étude complète</div>
+        <img class="cover-img" src="${project.bgImg}" alt="vue projet" onerror="this.src='https://placehold.co/800x400?text=Architecture+Preview'">
+        <div class="desc">
+          <p><strong>Description du projet :</strong> ${project.desc}. Ce projet a fait l'objet d'une recherche approfondie sur les rapports entre topographie et matérialité. L'équipe d'architecture a développé un parti pris structurel innovant.</p>
+          <p>▸ Surface : variable selon les phases<br>
+          ▸ Localisation : études contextuelles<br>
+          ▸ Statut : Lauréat concours émergent 202${project.year.slice(-1)}</p>
+          <p><em>Fichier PDF technique complet généré à la demande. Ce document rassemble les esquisses, plans et diagrammes conceptuels.</em></p>
+        </div>
+        <div class="footer">
+          Atelier d'architecture — ${project.name} — documentation officielle. Pour impression et archivage.
+          <br><button onclick="window.print();">💾 Enregistrer en PDF (via impression)</button>
+        </div>
+      </div>
+      <script>
+        // Petit délai pour indiquer comment sauvegarder
+        console.log('PDF prêt, utilisez impression > destination "Enregistrer au format PDF"');
+      <\/script>
+      </body>
+      </html>
+    `);
+    pdfWindow.document.close();
+  }
+
+  // Rendu des cartes avec image de fond (via background-image)
+  const gridContainer = document.getElementById('projectsGrid');
+  let currentFilter = "all";
+
+  function renderProjects(filterValue) {
+    let filtered = [];
+    if (filterValue === "all") filtered = [...projectsData];
+    else if (filterValue === "master") filtered = projectsData.filter(p => p.category === "master");
+    else if (filterValue === "archi") filtered = projectsData.filter(p => p.archiFlag === true);
+
+    let html = '';
+    filtered.forEach(proj => {
+      // on utilise la bgImg en background de la div
+      html += `
+        <div class="project-card" data-id="${proj.id}" data-category="${proj.category}" data-pdf="open">
+          <div class="project-bg-image" style="background-image: url('${proj.bgImg}'); background-size: cover; background-position: center;"></div>
+          <div class="project-overlay">
+            <div class="project-title">
+              <span>${proj.name}</span>
+              <span class="project-year">${proj.year}</span>
+            </div>
+            <div class="project-cat">${proj.desc} ${proj.archiFlag ? '✦ Archi. ✦' : ''}</div>
+          </div>
+          <div class="click-hint">📄 ouvrir PDF →</div>
+        </div>
+      `;
+    });
+    gridContainer.innerHTML = html;
+
+    // Attacher événements click sur chaque carte
+    document.querySelectorAll('.project-card').forEach(card => {
+      const idAttr = parseInt(card.getAttribute('data-id'));
+      const project = projectsData.find(p => p.id === idAttr);
+      if (project) {
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          generateAndOpenPDF(project);
+        });
+      }
+    });
+  }
+
+  renderProjects("all");
+
+  // Filtres interactifs
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  function setActiveFilter(active) {
+    filterBtns.forEach(btn => {
+      if (btn.getAttribute('data-filter') === active) btn.classList.add('active-filter');
+      else btn.classList.remove('active-filter');
+    });
+  }
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filterVal = btn.getAttribute('data-filter');
+      if (filterVal === currentFilter) return;
+      currentFilter = filterVal;
+      renderProjects(currentFilter);
+      setActiveFilter(currentFilter);
+    });
+  });
+
+  // Archi highlight click -> filtre archi
+  const archiTriggerDiv = document.getElementById('archiTrigger');
+  archiTriggerDiv.style.cursor = 'pointer';
+  archiTriggerDiv.addEventListener('click', () => {
+    if (currentFilter !== 'archi') {
+      const archiBtn = document.querySelector('.filter-btn[data-filter="archi"]');
+      if (archiBtn) archiBtn.click();
+    }
+  });
+
+  // FORMULAIRE DE CONTACT (simple feedback)
+  const contactForm = document.getElementById('contactForm');
+  const feedbackPara = document.getElementById('formFeedback');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    if (!name || !email) {
+      feedbackPara.textContent = "Veuillez remplir nom et email.";
+      feedbackPara.style.color = "#b1624b";
+      return;
+    }
+    feedbackPara.textContent = `✨ Merci ${name}, nous vous répondrons rapidement. ✨`;
+    feedbackPara.style.color = "#2c5a2e";
+    contactForm.reset();
+    setTimeout(() => { feedbackPara.textContent = ""; }, 4000);
+  });
+
+  // Scroll smooth vers la grille après hero (petit plus)
+  const heroScroll = document.querySelector('.hero-scroll');
+  if(heroScroll) {
+    heroScroll.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector('.bio-section')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+</script>
 </body>
 </html>

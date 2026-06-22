@@ -1,3 +1,37 @@
+// Update active nav based on current section
+function updateActiveNav() {
+  const scrollPos = window.scrollY + 100;
+  
+  const sections = [
+    { id: 'home', selector: '#heropres' },
+    { id: 'about', selector: '#about' },
+    { id: 'projects', selector: '#projects' },
+    { id: 'skills', selector: '#skills' },
+    { id: 'contact', selector: '#contact' }
+  ];
+
+  let activeId = 'home'; // HOME par défaut
+
+  // Chercher quelle section est atteinte (en order décroissant)
+  for (let i = sections.length - 1; i >= 1; i--) {
+    const el = document.querySelector(sections[i].selector);
+    if (el && scrollPos >= el.offsetTop) {
+      activeId = sections[i].id;
+      break;
+    }
+  }
+
+  // Mettre à jour les boutons
+  const tabs = document.querySelectorAll('.tabs .tab');
+  tabs.forEach((tab, index) => {
+    if (sections[index].id === activeId) {
+      tab.classList.add('active');
+    } else {
+      tab.classList.remove('active');
+    }
+  });
+}
+
 // Smooth scroll
 function scrollToSection(id) {
   const element = document.getElementById(id);
@@ -54,4 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
   mobileMenuButtons.forEach(button => {
     button.addEventListener('click', closeMenu);
   });
+
+  // Update active nav on scroll
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
 });

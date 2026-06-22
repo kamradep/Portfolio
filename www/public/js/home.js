@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     #about.animate-in,
     #projects.animate-in,
-    #skills.animate-in,
+    #skills.animate-in, 
     #contact.animate-in,
     footer.animate-in {
       animation: fadeInUp 0.8s ease forwards !important;
@@ -74,3 +74,6 @@ document.addEventListener('DOMContentLoaded', () => {
     currency.style.animation = 'fadeInUp 0.6s ease 0.4s both';
   }
 });
+
+
+//competences
