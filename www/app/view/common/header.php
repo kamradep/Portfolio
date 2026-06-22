@@ -20,19 +20,16 @@
   <link rel="stylesheet" href="public/css/common/footer.css">
   <link rel="stylesheet" href="public/css/<?= $css ?>">
 
-  <script src="public/js/common/header.js" default></script>
-  <script src="public/js/common/footer.js" default></script>
-  <script src="public/js/<?= $js ?>" default></script>
-
-
+  <script src="public/js/common/header.js" defer></script>
+  <script src="public/js/common/footer.js" defer></script>
+  <script src="public/js/<?= $js ?>" defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=UnifrakturMaguntia&family=Rajdhani:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
+</head>
 
 <body>
   <!-- TOP NAV BAR -->
@@ -41,7 +38,7 @@
 
 
       <div class="tabs">
-        <button class="tab active" onclick="scrollTo(0,0)">HOME</button>
+        <button class="tab" onclick="scrollToSection('sidemenu')">HOME</button>
         <button class="tab" onclick="scrollToSection('about')">À PROPOS</button>
         <button class="tab" onclick="scrollToSection('projects')">PROJETS</button>
         <button class="tab" onclick="scrollToSection('skills')">COMPÉTENCES</button>

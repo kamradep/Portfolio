@@ -20,10 +20,10 @@ switch ($route) {
         generateHomePage();
         
     break;
-    case 'carte':
+    case 'realisations':
         
-        require_once ('app/controller/carte.controller.php');
-        generateCartePage();
+        require_once ('app/controller/realisations.controller.php');
+        generateRealisationsPage();
         
     break;
     case 'reservation':

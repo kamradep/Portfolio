@@ -1,5 +1,5 @@
 <main>
-	<div class="HERO">
+	<div class="HERO" id="#heropres">
 		<video class="bg-video" autoplay loop muted playsinline>
 			<source src="../public/video/background/portfolio_1.mp4" type="video/mp4">
 		</video>
@@ -8,7 +8,7 @@
 		<div class="video-overlay"></div>
 
 
-		<nav id="sidemenu">
+		<nav id="sidemenu" >
 
 			<div class="logo-area">
 				<div>
@@ -166,29 +166,29 @@
 				class="projects-grid">
 				<!-- Projet 1 - Image -->
 				<div class="project-card">
-					<img src="DSC00399.jpg" alt="Projet 1">
-					<div class="project-date">2024</div>
+					<img src="public/projets/photo/Magasine/Portreit LISE MEITNERen.png" alt="Projet 1">
+					<div class="project-date">2025</div>
 					<div class="project-overlay">
 						<div class="project-type">Affiche</div>
-						<div class="project-title">Projet Design Graphique</div>
+						<div class="project-title">Design Graphique</div>
 					</div>
 				</div>
 
 				<!-- Projet 2 - Vidéo -->
 				<div class="project-card">
 					<video muted autoplay loop>
-						<source src="video1.mp4" type="video/mp4">
+						<source src="../public/projets/video/BAD MOMENT.mp4" type="video/mp4">
 					</video>
 					<div class="project-date">2024</div>
 					<div class="project-overlay">
-						<div class="project-type">Interview</div>
-						<div class="project-title">Projet Vidéo</div>
+						<div class="project-type">court-métrage</div>
+						<div class="project-title">Vidéo</div>
 					</div>
 				</div>
 
 				<!-- Projet 3 - Image -->
 				<div class="project-card">
-					<img src="DSC00399.jpg" alt="Projet 3">
+					<img src="./public/projets/photo/marque/06062026/DSC05709.jpg" alt="Projet 3">
 					<div class="project-date">2023</div>
 					<div class="project-overlay">
 						<div class="project-type">Photographie</div>
@@ -198,19 +198,17 @@
 
 				<!-- Projet 4 - Vidéo -->
 				<div class="project-card">
-					<video muted autoplay loop>
-						<source src="video2.mp4" type="video/mp4">
-					</video>
+					<img src="./public/projets/Grand Projets/HIBISKISS/Chartegraphique/logo.png" alt="Projet 4">
 					<div class="project-date">2023</div>
 					<div class="project-overlay">
-						<div class="project-type">Motion Design</div>
-						<div class="project-title">Animation 3D</div>
+						<div class="project-type">Projet</div>
+						<div class="project-title">Grand Projet</div>
 					</div>
 				</div>
 
 				<!-- Projet 5 - Image -->
 				<div class="project-card">
-					<img src="DSC00399.jpg" alt="Projet 5">
+					<img class="pjt5" src="./public/projets/photo/web/miomondo.jpg" alt="Projet 5">
 					<div class="project-date">2023</div>
 					<div class="project-overlay">
 						<div class="project-type">Web Design</div>
@@ -218,7 +216,7 @@
 					</div>
 				</div>
 
-				<!-- Projet 6 - Vidéo -->
+				<!-- Projet 6 - Vidéo 
 				<div class="project-card">
 					<video muted autoplay loop>
 						<source src="video3.mp4" type="video/mp4">
@@ -228,11 +226,12 @@
 						<div class="project-type">Documentaire</div>
 						<div class="project-title">Reportage</div>
 					</div>
-				</div>
+				</div>-->
 			</div>
+			
 			<!-- Bouton Voir Plus -->
 				<div class="projects-cta">
-					<button class="btn-see-all">Afficher tout Mes réalisations</button>
+					<button href="realisations.php" class="btn-see-all">Afficher tout Mes réalisations</button>
 				</div>
 		</div>
 

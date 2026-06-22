@@ -288,7 +288,7 @@
   z-index: 10;
   min-height: auto;
   padding-top: 0;
-  background: linear-gradient(to bottom, transparent, rgb(0, 14, 18) 8%, );
+  background: linear-gradient(to bottom, transparent, rgb(0, 14, 18) 2% );
 }
 
 #about {
@@ -611,7 +611,6 @@
   flex-direction: column;
   gap: 60px;
   opacity: 0;
-  transform: translateY(30px);
 }
 
 #projects::before {
@@ -671,7 +670,9 @@
 .project-card:nth-child(6).animate-in {
   animation: scaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards;
 }
-
+.pjt5{
+  object-position: top center;
+}
 .project-card img,
 .project-card video {
   width: 100%;
@@ -709,7 +710,7 @@
   font-size: .65rem;
   letter-spacing: .1em;
   color: var(--color-secondary);
-  background: rgba(216, 195, 155, 0.15);
+  background: rgba(44, 29, 0, 0.637);
   border: 1px solid var(--color-secondary);
   padding: 6px 12px;
   border-radius: 3px;
@@ -974,7 +975,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--blue), transparent);
+  background: linear-gradient(to right, transparent, var(--color-secondary), transparent);
 }
 
 .contact-content {

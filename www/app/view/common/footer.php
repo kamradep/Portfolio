@@ -52,9 +52,5 @@
 					</div>
 				</div>
 			</footer>
-
-			<!-- Fichier JS externe -->
-			<script src="script.js"></script>
-		</body>
-	</head>
+</body>
 </html>
