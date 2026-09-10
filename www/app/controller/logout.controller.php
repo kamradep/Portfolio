@@ -16,6 +16,6 @@ function processLogout() {
     session_destroy();
 
     // Rediriger vers la page de login
-    header("Location: qhjadmin.php?route=log");
+    header("Location: index.php?route=login");
     exit;
 }

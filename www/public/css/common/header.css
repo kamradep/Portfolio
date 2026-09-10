@@ -138,7 +138,7 @@ body{
 #contact.animate-in {
   animation: fadeInUp 0.8s ease forwards !important;
 }
-   
+
 #topbar {
     position: fixed; top: 0; left: 0; right: 0;
     height: var(--tab-h); z-index: 100;
@@ -150,6 +150,26 @@ body{
     animation: slideDownNav 0.8s cubic-bezier(0.26, 1.1, 0.64, 1);
 }
 
+#login-link {
+  margin-left: auto;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0.8;
+}
+
+#login-link a{
+  padding-left: 0;
+  font-size: 0.6rem;
+  letter-spacing: .18em;
+  opacity: 0.8;
+  transition: opacity .2s ease, color .2s ease;
+}
+
+#login-link a:hover {
+  opacity: 1;
+  color: var(--white);
+}
 
 .tabs {
   display: flex; align-items: stretch; flex: 1;

@@ -43,6 +43,8 @@
         <button class="tab" onclick="scrollToSection('projects')">PROJETS</button>
         <button class="tab" onclick="scrollToSection('skills')">COMPÉTENCES</button>
         <button class="tab" onclick="scrollToSection('contact')">CONTACT</button>
+        <i id="login-link" class="tab"><a href="index.php?route=login">LOGIN</a></i>
+
       </div>
 
     </nav>

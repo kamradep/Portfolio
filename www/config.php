@@ -1,13 +1,13 @@
 <?php
 
 /** The name of the database for our website */
-define( 'DB_NAME', 'MioMondo' );
+define( 'DB_NAME', 'my_database' );
 
 /** Database username */
-define( 'DB_USER', 'root' );
+define( 'DB_USER', 'user' );
 
 /** Database password */
-define( 'DB_PASSWORD', 'rootpassword' );
+define( 'DB_PASSWORD', 'userpassword' );
 
 /** Database hostname */
 define( 'DB_HOST', 'mysql' );

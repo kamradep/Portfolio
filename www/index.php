@@ -12,6 +12,12 @@ if (!empty($_GET['route'])) {
     $route=$_GET['route'];
 }
 
+$protectedRoutes = ['dashboard'];
+
+if (in_array($route, $protectedRoutes) && empty($_SESSION['logged_in'])) {
+    header('Location: index.php?route=login');
+    exit;
+}
 
 switch ($route) {
     case 'home':
@@ -26,17 +32,26 @@ switch ($route) {
         generateRealisationsPage();
         
     break;
-    case 'reservation':
+
+    case 'dashboard':
         
-        require_once ('app/controller/reservation.controller.php');
-        generateReservationPage();
+        require_once ('app/controller/dashboard.controller.php');
+        generateDashboardPage();
         
     break;
-    case 'plat':
+    
+    case 'login':
         
-        require_once ('app/controller/plat.controller.php');
-        generatePlatPage();
+        require_once ('app/controller/login.controller.php');
+        generateLoginPage();
         
+    break;
+
+    case 'logout':
+
+        require_once ('app/controller/logout.controller.php');
+        processLogout();
+
     break;
 
     case 'submitReservation':

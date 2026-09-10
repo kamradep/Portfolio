@@ -3,7 +3,7 @@ require_once 'app/controller/controller.php';
 require_once 'app/model/admin.model.php';
 require_once 'app/model/model.php';
 
-function generateLogPage() {
+function generateLoginPage() {
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
@@ -37,7 +37,7 @@ function generateLogPage() {
             
             $_SESSION['logged_in'] = true;
             $_SESSION['username'] = $username;
-            header('Location: qhjadmin.php?route=dashboard');
+            header('Location: index.php?route=dashboard');
             exit;
         } else {
             $error = 'Identifiants incorrects';
@@ -55,6 +55,10 @@ function generateLogPage() {
     ];
     
     generatePage($data);
+}
+
+function generateLogPage() {
+    generateLoginPage();
 }
 
 function incrementLoginAttempts() {
